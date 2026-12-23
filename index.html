@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoCAD Mini Project Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>AutoCAD Mini Project Generator</h1>
+    <p>Architecture, civil, and mechanical project organizer and CAD/DXF generator</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <button class="nav-button active" data-view="dashboard">Dashboard</button>
+    <button class="nav-button" data-view="architecture">Architecture</button>
+    <button class="nav-button" data-view="civil">Civil</button>
+    <button class="nav-button" data-view="mechanical">Mechanical</button>
+    <button class="nav-button" data-view="report">Report & checklist</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="view active">
+      <div class="card-grid">
+        <article class="card">
+          <h2>Architecture</h2>
+          <p>12 m × 9 m building layout, elevation workflow, and 3D guidance.</p>
+          <button data-open="architecture">Open project</button>
+        </article>
+        <article class="card">
+          <h2>Civil</h2>
+          <p>30 m × 20 m site plan and building sectional view workflow.</p>
+          <button data-open="civil">Open project</button>
+        </article>
+        <article class="card">
+          <h2>Mechanical</h2>
+          <p>Five-part assembly with orthographic drawing and BOM guidance.</p>
+          <button data-open="mechanical">Open project</button>
+        </article>
+      </div>
+
+      <section class="card">
+        <h2>Project defaults</h2>
+        <label>Student / team name<input id="studentName" value=""></label>
+        <label>Project title<input id="projectTitle" value="Real-World AutoCAD Mini Project"></label>
+        <button id="saveDetails">Save details</button>
+        <p id="saveStatus" role="status"></p>
+      </section>
+    </section>
+
+    <section id="architecture" class="view">
+      <h2>Architecture — building layout</h2>
+      <div class="toolbar">
+        <button id="downloadArchitectureDxf">Download Architecture DXF</button>
+        <button data-open="report">Report outline</button>
+      </div>
+      <div class="canvas-wrap" id="architectureSvg"></div>
+      <div class="notes">
+        <h3>Default assumptions</h3>
+        <p>12,000 × 9,000 mm footprint; external walls 230 mm; internal walls 150 mm. Review room dimensions and revise for instructor requirements.</p>
+        <h3>Next drafting steps</h3>
+        <ol>
+          <li>Add door/window openings and wall cleanup.</li>
+          <li>Add furniture, room labels, and dimensions.</li>
+          <li>Create front elevation and 3D model in AutoCAD Web or desktop AutoCAD.</li>
+          <li>Place plan/elevation/3D views on A3 layouts and export PDF.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="civil" class="view">
+      <h2>Civil — site plan</h2>
+      <div class="toolbar">
+        <button id="downloadCivilDxf">Download Civil DXF</button>
+        <button data-open="report">Report outline</button>
+      </div>
+      <div class="canvas-wrap" id="civilSvg"></div>
+      <div class="notes">
+        <h3>Default assumptions</h3>
+        <p>30,000 × 20,000 mm plot, with road on the south edge and a 12,000 × 9,000 mm building footprint. Setbacks require instructor verification.</p>
+        <h3>Next drafting steps</h3>
+        <ol>
+          <li>Add setback lines, driveway, gate, parking, and drainage.</li>
+          <li>Add north arrow, scale bar, legend, and dimensions.</li>
+          <li>Create a section through the building and ground profile.</li>
+          <li>Place both drawings on A3 sheets and export PDF.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="mechanical" class="view">
+      <h2>Mechanical — assembly</h2>
+      <div class="toolbar">
+        <button id="downloadMechanicalDxf">Download Mechanical DXF</button>
+        <button data-open="report">Report outline</button>
+      </div>
+      <div class="canvas-wrap" id="mechanicalSvg"></div>
+      <div class="notes">
+        <h3>Parts list</h3>
+        <table>
+          <thead><tr><th>Item</th><th>Part</th><th>Quantity</th><th>Material / assumption</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Base plate</td><td>1</td><td>120 × 80 × 10 mm, steel</td></tr>
+            <tr><td>2</td><td>Fixed bracket</td><td>1</td><td>Steel bracket</td></tr>
+            <tr><td>3</td><td>Shaft</td><td>1</td><td>Ø20 × 160 mm</td></tr>
+            <tr><td>4</td><td>Moving jaw</td><td>1</td><td>Steel block</td></tr>
+            <tr><td>5</td><td>Handle/knob</td><td>1</td><td>Rotational handle</td></tr>
+          </tbody>
+        </table>
+        <h3>Next drafting steps</h3>
+        <ol>
+          <li>Create separate part drawings and dimensions.</li>
+          <li>Add front/top/right views and an isometric view.</li>
+          <li>Apply centerlines, hidden lines, balloons, and BOM.</li>
+          <li>Create 3D solids/assembly in desktop AutoCAD if unavailable in Web.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="report" class="view">
+      <h2>Report and submission checklist</h2>
+      <div class="toolbar">
+        <button id="printReport">Print / save report</button>
+        <button id="downloadChecklist">Download checklist</button>
+      </div>
+      <article class="report" id="reportContent">
+        <h1 id="reportTitle">Real-World AutoCAD Mini Project</h1>
+        <p id="reportStudent"></p>
+        <h2>1. Introduction and objectives</h2>
+        <p>This submission presents Architecture, Civil, and Mechanical AutoCAD mini-projects. Metric millimetre units are used unless stated otherwise. The selected drawings demonstrate 2D drafting, section/site presentation, mechanical assembly, and 3D or isometric visualization.</p>
+        <h2>2. Workflow</h2>
+        <p><strong>Setup:</strong> units, A3 layouts, title blocks, layers, line types, text styles, and dimensions were configured before drafting.</p>
+        <p><strong>Architecture:</strong> the 12 m × 9 m building plan was established, walls/openings/furniture were added, and the workflow progressed to elevation and 3D visualization.</p>
+        <p><strong>Civil:</strong> the 30 m × 20 m site was outlined, with building placement, access, drainage, levels, north arrow, scale bar, and a building section.</p>
+        <p><strong>Mechanical:</strong> separate parts were created for the base, bracket, shaft, moving jaw, and handle/knob. Views, BOM, dimensions, centerlines, hidden lines, and assembly relationships were prepared.</p>
+        <h2>3. Outputs and checks</h2>
+        <p>Final outputs should include editable DWG/DXF files, PDF sheets, and 3D/assembly or isometric views. Before submission, verify unit consistency, scales, missing external references, layer visibility, title blocks, readable dimensions, and drawing-to-report filenames.</p>
+        <h2>4. Challenges and conclusion</h2>
+        <p>AutoCAD Web feature availability can differ from desktop AutoCAD, especially for 3D solids and advanced assembly tools. Any desktop-only work should be identified in the report; the final DWG/PDF package should retain consistent geometry and units. The project demonstrates a complete drawing workflow from setup to presentation.</p>
+      </article>
+
+      <section class="card">
+        <h3>Submission checklist</h3>
+        <label><input type="checkbox" class="check"> Architecture plan DWG/DXF</label>
+        <label><input type="checkbox" class="check"> Architecture elevation and 3D output</label>
+        <label><input type="checkbox" class="check"> Civil site plan and section</label>
+        <label><input type="checkbox" class="check"> Mechanical assembly and at least 3–4 parts</label>
+        <label><input type="checkbox" class="check"> Mechanical orthographic views and BOM</label>
+        <label><input type="checkbox" class="check"> A3 PDF sheets and readable dimensions</label>
+        <label><input type="checkbox" class="check"> 2–3 page report with screenshots</label>
+        <label><input type="checkbox" class="check"> Final filenames and external references checked</label>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
